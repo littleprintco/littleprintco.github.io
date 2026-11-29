@@ -57,20 +57,23 @@
       go(cfg.unknown || cfg.default, id);
     })
     .catch(function () {
-      // Fetch failed: leave the manual links in the body visible.
+      // Fetch failed: show the manual links right away.
       document.getElementById('fallback').style.display = 'block';
     });
+  // If we are still here after 3s, the redirect did not happen: show help.
+  setTimeout(function () {
+    document.getElementById('fallback').style.display = 'block';
+  }, 3000);
 })();
 </script>
 </head>
 <body>
   <p>Taking you to the right page…</p>
-  <div id="fallback">
+  <div id="fallback" style="display:none">
     <p>If you are not redirected automatically, use one of these links:</p>
     <p>
       <!-- Replace these with your real store / category links -->
-      <a href="https://YOURSTORE.gumroad.com/">Visit our store</a><br>
-      <a href="https://YOURDOMAIN.com/">Visit our website</a>
+      <a href="https://learnersedition.gumroad.com/">Visit our store</a>
     </p>
   </div>
   <noscript>
