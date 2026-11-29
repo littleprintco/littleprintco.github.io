@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting…</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; margin-top: 60px; color: #222; }
+  a { color: #0b57d0; }
+</style>
+<script>
+/*
+  CLEAN PINTEREST ROUTER — no obfuscation, no cloaking.
+  How it works:
+    1. Visitor arrives at  https://go.yourdomain.com/?id=/your-item-slug
+    2. This page loads routes.json (your public, human-readable routing table)
+    3. Exact slug match  -> redirect to that product, with UTM tags added
+       Keyword fallback -> redirect to a CATEGORY page (never a checkout)
+       No match         -> redirect to your storefront home (never a product —
+                           the visitor was promised a specific item you have
+                           not verified, so a checkout would be bait)
+       No id at all     -> redirect to your default / main offer
+    4. If JS or the fetch fails, the visitor still sees real links below.
+
+  Clean rule enforced by process, not code: only add a slug to routes.json
+  AFTER you have verified the destination product actually contains the
+  item named in the slug. That one rule is the difference between this
+  model and the bait-and-switch version.
+*/
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var id = (params.get('id') || '').trim();
+  if (id && id.charAt(0) !== '/') id = '/' + id;
+  id = id.replace(/\/+$/, '').toLowerCase();
+
+  function go(url, slug) {
+    if (!url) return false;
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    var utm = 'utm_source=pinterest&utm_medium=pin&utm_campaign=' +
+      encodeURIComponent(slug ? slug.replace(/^\//, '') : 'home');
+    window.location.replace(url + sep + utm);
+    return true;
+  }
+
+  fetch('routes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) {
+      if (!id) { go(cfg.default, ''); return; }
+      var route = cfg.routes && cfg.routes[id];
+      if (route && route.destination) { go(route.destination, id); return; }
+      var fb = cfg.fallbacks_by_keyword || {};
+      for (var kw in fb) {
+        if (kw.charAt(0) === '_') continue;
+        if (id.indexOf(kw) !== -1) { go(fb[kw], id); return; }
+      }
+      go(cfg.unknown || cfg.default, id);
+    })
+    .catch(function () {
+      // Fetch failed: leave the manual links in the body visible.
+      document.getElementById('fallback').style.display = 'block';
+    });
+})();
+</script>
+</head>
+<body>
+  <p>Taking you to the right page…</p>
+  <div id="fallback">
+    <p>If you are not redirected automatically, use one of these links:</p>
+    <p>
+      <!-- Replace these with your real store / category links -->
+      <a href="https://YOURSTORE.gumroad.com/">Visit our store</a><br>
+      <a href="https://YOURDOMAIN.com/">Visit our website</a>
+    </p>
+  </div>
+  <noscript>
+    <p>JavaScript is off, so automatic redirect is unavailable.
+       Please use the links above.</p>
+  </noscript>
+</body>
+</html>

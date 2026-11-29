@@ -1,0 +1,708 @@
+{
+ "store": "https://learnersedition.gumroad.com",
+ "default": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+ "routes": {
+  "/alphabet-tracing-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet tracing worksheets"
+   ]
+  },
+  "/abc-tracing-printable": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "abc tracing printable"
+   ]
+  },
+  "/alphabet-workbook-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet workbook preschool"
+   ]
+  },
+  "/letter-tracing-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter tracing printables"
+   ]
+  },
+  "/trace-and-color-alphabet": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "trace and color alphabet"
+   ]
+  },
+  "/alphabet-printable-pdf": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet printable pdf"
+   ]
+  },
+  "/a-z-tracing-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "a-z tracing worksheets"
+   ]
+  },
+  "/uppercase-and-lowercase-tracing": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "uppercase and lowercase tracing"
+   ]
+  },
+  "/alphabet-activities-for-preschoolers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet activities for preschoolers"
+   ]
+  },
+  "/abc-worksheets-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "abc worksheets for kids"
+   ]
+  },
+  "/free-alphabet-printables": {
+   "to": "https://learnersedition.gumroad.com",
+   "contains": [
+    "free alphabet printables"
+   ]
+  },
+  "/alphabet-coloring-pages": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet coloring pages"
+   ]
+  },
+  "/alphabet-handwriting-practice": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet handwriting practice"
+   ]
+  },
+  "/letter-formation-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter formation worksheets"
+   ]
+  },
+  "/alphabet-learning-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet learning printables"
+   ]
+  },
+  "/letter-a-activities-for-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter a activities for preschool"
+   ]
+  },
+  "/a-is-for-apple-worksheet": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "a is for apple worksheet"
+   ]
+  },
+  "/letter-b-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter b printables"
+   ]
+  },
+  "/b-is-for-ball-worksheet": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "b is for ball worksheet"
+   ]
+  },
+  "/apple-coloring-page-alphabet": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "apple coloring page alphabet"
+   ]
+  },
+  "/preschool-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "preschool printables"
+   ]
+  },
+  "/pre-k-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "pre-k worksheets"
+   ]
+  },
+  "/toddler-alphabet-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "toddler alphabet activities"
+   ]
+  },
+  "/ages-3-5-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "ages 3-5 worksheets"
+   ]
+  },
+  "/kindergarten-readiness-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kindergarten readiness printables"
+   ]
+  },
+  "/kindergarten-alphabet-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kindergarten alphabet worksheets"
+   ]
+  },
+  "/3-year-old-learning-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "3 year old learning activities"
+   ]
+  },
+  "/4-year-old-homeschool-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "4 year old homeschool activities"
+   ]
+  },
+  "/preschool-workbook-pdf": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "preschool workbook pdf"
+   ]
+  },
+  "/pre-k-homeschool-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "pre-k homeschool printables"
+   ]
+  },
+  "/letter-sounds-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter sounds activities"
+   ]
+  },
+  "/beginning-sounds-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "beginning sounds worksheets"
+   ]
+  },
+  "/phonics-for-preschoolers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "phonics for preschoolers"
+   ]
+  },
+  "/first-sound-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "first sound printables"
+   ]
+  },
+  "/phonemic-awareness-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "phonemic awareness activities"
+   ]
+  },
+  "/letter-recognition-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter recognition activities"
+   ]
+  },
+  "/alphabet-sounds-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet sounds worksheets"
+   ]
+  },
+  "/phonics-printables-free": {
+   "to": "https://learnersedition.gumroad.com",
+   "contains": [
+    "phonics printables free"
+   ]
+  },
+  "/letter-sound-matching": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter sound matching"
+   ]
+  },
+  "/picture-sound-matching": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "picture sound matching"
+   ]
+  },
+  "/pre-writing-skills": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "pre-writing skills"
+   ]
+  },
+  "/pencil-control-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "pencil control worksheets"
+   ]
+  },
+  "/fine-motor-activities-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "fine motor activities preschool"
+   ]
+  },
+  "/stroke-order-letters": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "stroke order letters"
+   ]
+  },
+  "/start-dots-tracing": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "start dots tracing"
+   ]
+  },
+  "/dotted-letter-tracing": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "dotted letter tracing"
+   ]
+  },
+  "/tracing-lines-for-toddlers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "tracing lines for toddlers"
+   ]
+  },
+  "/writing-practice-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "writing practice for kids"
+   ]
+  },
+  "/handwriting-for-beginners": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "handwriting for beginners"
+   ]
+  },
+  "/letter-formation-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter formation for kids"
+   ]
+  },
+  "/homeschool-preschool-curriculum": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "homeschool preschool curriculum"
+   ]
+  },
+  "/letter-of-the-week-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter of the week printables"
+   ]
+  },
+  "/letter-of-the-week-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter of the week preschool"
+   ]
+  },
+  "/preschool-lesson-plans": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "preschool lesson plans"
+   ]
+  },
+  "/morning-work-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "morning work preschool"
+   ]
+  },
+  "/literacy-center-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "literacy center activities"
+   ]
+  },
+  "/teacher-resources-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "teacher resources printables"
+   ]
+  },
+  "/classroom-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "classroom printables"
+   ]
+  },
+  "/sub-plans-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "sub plans preschool"
+   ]
+  },
+  "/homeschool-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "homeschool printables"
+   ]
+  },
+  "/daycare-activities-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "daycare activities printables"
+   ]
+  },
+  "/homeschool-mom-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "homeschool mom printables"
+   ]
+  },
+  "/quiet-time-activities-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "quiet time activities for kids"
+   ]
+  },
+  "/busy-book-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "busy book printables"
+   ]
+  },
+  "/rainy-day-activities-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "rainy day activities for kids"
+   ]
+  },
+  "/screen-free-activities-for-toddlers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "screen free activities for toddlers"
+   ]
+  },
+  "/travel-activities-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "travel activities for kids"
+   ]
+  },
+  "/car-ride-activities-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "car ride activities kids"
+   ]
+  },
+  "/kids-activities-at-home": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kids activities at home"
+   ]
+  },
+  "/learning-at-home": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "learning at home"
+   ]
+  },
+  "/indoor-activities-for-preschoolers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "indoor activities for preschoolers"
+   ]
+  },
+  "/toddler-learning-ideas": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "toddler learning ideas"
+   ]
+  },
+  "/preschool-at-home": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "preschool at home"
+   ]
+  },
+  "/early-learning-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "early learning activities"
+   ]
+  },
+  "/kids-learning-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kids learning printables"
+   ]
+  },
+  "/educational-printables-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "educational printables for kids"
+   ]
+  },
+  "/low-prep-preschool-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "low prep preschool activities"
+   ]
+  },
+  "/print-and-go-worksheets": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "print and go worksheets"
+   ]
+  },
+  "/no-prep-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "no prep printables"
+   ]
+  },
+  "/dry-erase-marker-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "dry erase marker activities"
+   ]
+  },
+  "/reusable-worksheets-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "reusable worksheets kids"
+   ]
+  },
+  "/reusable-alphabet-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "reusable alphabet printables"
+   ]
+  },
+  "/sheet-protector-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "sheet protector activities"
+   ]
+  },
+  "/alphabet-flashcards-printable": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet flashcards printable"
+   ]
+  },
+  "/abc-flashcards": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "abc flashcards"
+   ]
+  },
+  "/printable-flashcards-for-toddlers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "printable flashcards for toddlers"
+   ]
+  },
+  "/alphabet-games-for-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet games for preschool"
+   ]
+  },
+  "/alphabet-matching-game": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet matching game"
+   ]
+  },
+  "/alphabet-review-games": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet review games"
+   ]
+  },
+  "/progress-chart-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "progress chart for kids"
+   ]
+  },
+  "/reward-chart-printable": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "reward chart printable"
+   ]
+  },
+  "/abc-certificate-printable": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "abc certificate printable"
+   ]
+  },
+  "/kids-certificate-template": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kids certificate template"
+   ]
+  },
+  "/alphabet-chart-printable": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet chart printable"
+   ]
+  },
+  "/abc-chart-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "abc chart for kids"
+   ]
+  },
+  "/back-to-school-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "back to school preschool"
+   ]
+  },
+  "/back-to-school-printables": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "back to school printables"
+   ]
+  },
+  "/first-day-of-school-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "first day of school activities"
+   ]
+  },
+  "/summer-learning-activities": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "summer learning activities"
+   ]
+  },
+  "/kindergarten-prep-summer": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kindergarten prep summer"
+   ]
+  },
+  "/winter-activities-for-preschoolers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "winter activities for preschoolers"
+   ]
+  },
+  "/stocking-stuffer-ideas-for-kids": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "stocking stuffer ideas for kids"
+   ]
+  },
+  "/christmas-gift-ideas-for-toddlers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "christmas gift ideas for toddlers"
+   ]
+  },
+  "/birthday-gift-for-3-year-old": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "birthday gift for 3 year old"
+   ]
+  },
+  "/homeschool-new-year-goals": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "homeschool new year goals"
+   ]
+  },
+  "/how-to-teach-alphabet-to-preschooler": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "how to teach alphabet to preschooler"
+   ]
+  },
+  "/how-to-teach-a-child-to-write-letters": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "how to teach a child to write letters"
+   ]
+  },
+  "/best-alphabet-workbook-for-preschool": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "best alphabet workbook for preschool"
+   ]
+  },
+  "/when-should-kids-start-writing-letters": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "when should kids start writing letters"
+   ]
+  },
+  "/how-to-teach-letter-sounds": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "how to teach letter sounds"
+   ]
+  },
+  "/alphabet-activities-for-3-year-olds": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "alphabet activities for 3 year olds"
+   ]
+  },
+  "/printable-activities-for-4-year-olds": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "printable activities for 4 year olds"
+   ]
+  },
+  "/easy-preschool-activities-at-home": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "easy preschool activities at home"
+   ]
+  },
+  "/what-to-teach-a-3-year-old": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "what to teach a 3 year old"
+   ]
+  },
+  "/kindergarten-readiness-checklist": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "kindergarten readiness checklist"
+   ]
+  },
+  "/fun-ways-to-learn-abc": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "fun ways to learn abc"
+   ]
+  },
+  "/letter-recognition-games-for-toddlers": {
+   "to": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+   "contains": [
+    "letter recognition games for toddlers"
+   ]
+  }
+ }
+}
