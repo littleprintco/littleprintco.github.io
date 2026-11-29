@@ -11,74 +11,408 @@
 </style>
 <script>
 /*
-  CLEAN PINTEREST ROUTER — no obfuscation, no cloaking.
-  How it works:
-    1. Visitor arrives at  https://go.yourdomain.com/?id=/your-item-slug
-    2. This page loads routes.json (your public, human-readable routing table)
-    3. Exact slug match  -> redirect to that product, with UTM tags added
-       Keyword fallback -> redirect to a CATEGORY page (never a checkout)
-       No match         -> redirect to your storefront home (never a product —
-                           the visitor was promised a specific item you have
-                           not verified, so a checkout would be bait)
-       No id at all     -> redirect to your default / main offer
-    4. If JS or the fetch fails, the visitor still sees real links below.
-
-  Clean rule enforced by process, not code: only add a slug to routes.json
-  AFTER you have verified the destination product actually contains the
-  item named in the slug. That one rule is the difference between this
-  model and the bait-and-switch version.
+  CLEAN PINTEREST ROUTER — INLINE EDITION. No obfuscation, no cloaking:
+  the full routing table is readable below, in plain text.
+  The routes live inside this file (instead of a separate routes.json fetch)
+  so the redirect happens immediately, before the page is even drawn.
+    Exact slug match -> that product, with UTM tags added
+    No match         -> storefront home (never a checkout)
+    No id at all     -> the default / main offer
+  Clean rule enforced by process, not code: only add a slug AFTER verifying
+  the destination product actually contains the item named in the slug.
 */
+var CFG = {
+ "store": "https://learnersedition.gumroad.com",
+ "default": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z",
+ "unknown": "https://learnersedition.gumroad.com",
+ "routes": {
+  "/alphabet-tracing-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/abc-tracing-printable": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-workbook-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-tracing-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/trace-and-color-alphabet": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-printable-pdf": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/a-z-tracing-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/uppercase-and-lowercase-tracing": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-activities-for-preschoolers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/abc-worksheets-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/free-alphabet-printables": {
+   "destination": "https://learnersedition.gumroad.com"
+  },
+  "/alphabet-coloring-pages": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-handwriting-practice": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-formation-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-learning-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-a-activities-for-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/a-is-for-apple-worksheet": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-b-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/b-is-for-ball-worksheet": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/apple-coloring-page-alphabet": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/preschool-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/pre-k-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/toddler-alphabet-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/ages-3-5-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kindergarten-readiness-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kindergarten-alphabet-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/3-year-old-learning-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/4-year-old-homeschool-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/preschool-workbook-pdf": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/pre-k-homeschool-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-sounds-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/beginning-sounds-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/phonics-for-preschoolers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/first-sound-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/phonemic-awareness-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-recognition-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-sounds-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/phonics-printables-free": {
+   "destination": "https://learnersedition.gumroad.com"
+  },
+  "/letter-sound-matching": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/picture-sound-matching": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/pre-writing-skills": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/pencil-control-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/fine-motor-activities-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/stroke-order-letters": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/start-dots-tracing": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/dotted-letter-tracing": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/tracing-lines-for-toddlers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/writing-practice-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/handwriting-for-beginners": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-formation-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/homeschool-preschool-curriculum": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-of-the-week-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-of-the-week-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/preschool-lesson-plans": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/morning-work-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/literacy-center-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/teacher-resources-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/classroom-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/sub-plans-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/homeschool-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/daycare-activities-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/homeschool-mom-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/quiet-time-activities-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/busy-book-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/rainy-day-activities-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/screen-free-activities-for-toddlers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/travel-activities-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/car-ride-activities-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kids-activities-at-home": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/learning-at-home": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/indoor-activities-for-preschoolers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/toddler-learning-ideas": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/preschool-at-home": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/early-learning-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kids-learning-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/educational-printables-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/low-prep-preschool-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/print-and-go-worksheets": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/no-prep-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/dry-erase-marker-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/reusable-worksheets-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/reusable-alphabet-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/sheet-protector-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-flashcards-printable": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/abc-flashcards": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/printable-flashcards-for-toddlers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-games-for-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-matching-game": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-review-games": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/progress-chart-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/reward-chart-printable": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/abc-certificate-printable": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kids-certificate-template": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-chart-printable": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/abc-chart-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/back-to-school-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/back-to-school-printables": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/first-day-of-school-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/summer-learning-activities": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kindergarten-prep-summer": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/winter-activities-for-preschoolers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/stocking-stuffer-ideas-for-kids": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/christmas-gift-ideas-for-toddlers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/birthday-gift-for-3-year-old": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/homeschool-new-year-goals": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/how-to-teach-alphabet-to-preschooler": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/how-to-teach-a-child-to-write-letters": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/best-alphabet-workbook-for-preschool": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/when-should-kids-start-writing-letters": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/how-to-teach-letter-sounds": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/alphabet-activities-for-3-year-olds": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/printable-activities-for-4-year-olds": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/easy-preschool-activities-at-home": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/what-to-teach-a-3-year-old": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/kindergarten-readiness-checklist": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/fun-ways-to-learn-abc": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  },
+  "/letter-recognition-games-for-toddlers": {
+   "destination": "https://learnersedition.gumroad.com/l/trace-color-alphabet-a-z"
+  }
+ }
+};
 (function () {
   var params = new URLSearchParams(window.location.search);
   var id = (params.get('id') || '').trim();
   if (id && id.charAt(0) !== '/') id = '/' + id;
   id = id.replace(/\/+$/, '').toLowerCase();
-
   function go(url, slug) {
-    if (!url) return false;
+    if (!url) return;
     var sep = url.indexOf('?') === -1 ? '?' : '&';
     var utm = 'utm_source=pinterest&utm_medium=pin&utm_campaign=' +
       encodeURIComponent(slug ? slug.replace(/^\//, '') : 'home');
     window.location.replace(url + sep + utm);
-    return true;
   }
-
-  fetch('routes.json', { cache: 'no-cache' })
-    .then(function (r) { return r.json(); })
-    .then(function (cfg) {
-      if (!id) { go(cfg.default, ''); return; }
-      var route = cfg.routes && cfg.routes[id];
-      if (route && route.destination) { go(route.destination, id); return; }
-      var fb = cfg.fallbacks_by_keyword || {};
-      for (var kw in fb) {
-        if (kw.charAt(0) === '_') continue;
-        if (id.indexOf(kw) !== -1) { go(fb[kw], id); return; }
-      }
-      go(cfg.unknown || cfg.default, id);
-    })
-    .catch(function () {
-      // Fetch failed: show the manual links right away.
-      document.getElementById('fallback').style.display = 'block';
-    });
-  // If we are still here after 3s, the redirect did not happen: show help.
-  setTimeout(function () {
-    document.getElementById('fallback').style.display = 'block';
-  }, 3000);
+  if (!id) { go(CFG.default, ''); return; }
+  var route = CFG.routes[id];
+  if (route && route.destination) { go(route.destination, id); return; }
+  go(CFG.unknown || CFG.default, id);
 })();
 </script>
 </head>
 <body>
-  <p>Taking you to the right page…</p>
   <div id="fallback" style="display:none">
-    <p>If you are not redirected automatically, use one of these links:</p>
-    <p>
-      <!-- Replace these with your real store / category links -->
-      <a href="https://learnersedition.gumroad.com/">Visit our store</a>
-    </p>
+    <p>Taking you to the right page…</p>
+    <p>If you are not redirected automatically, use this link:</p>
+    <p><a href="https://learnersedition.gumroad.com">Visit our store</a></p>
   </div>
+  <script>
+    // Show the help text only if we are still here after 3 seconds.
+    setTimeout(function () {
+      document.getElementById('fallback').style.display = 'block';
+    }, 3000);
+  </script>
   <noscript>
     <p>JavaScript is off, so automatic redirect is unavailable.
-       Please use the links above.</p>
+       Please use the link above.</p>
   </noscript>
 </body>
 </html>
